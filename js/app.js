@@ -232,7 +232,7 @@
       return `<h4>${ui('transportes')}</h4><ol class="transportes">${filas}</ol>`;
     }
     if (f.tipo === 'flujo') {
-      return `<h4>${ui('flujo')}</h4><ol class="flujo">${f.pasos.map((p) => `<li>${tr(p)}</li>`).join('')}</ol>`;
+      return `<h4>${f.titulo ? tr(f.titulo) : ui('flujo')}</h4><ol class="flujo">${f.pasos.map((p) => `<li>${tr(p)}</li>`).join('')}</ol>`;
     }
     if (f.tipo === 'precios') {
       const chips = [

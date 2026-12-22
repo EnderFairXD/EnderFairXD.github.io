@@ -252,7 +252,7 @@ window.DATOS = {
         en: 'GNU/Linux as my daily environment and Windows Server in class. LAN/WAN networking, TCP/IP, switching and routing. Docker containers and automation with GitHub Actions: scheduled jobs, CI with a real database and build publishing. In my own projects, mDNS discovery, TCP sockets and ADB tunnels over USB. And the foundation: user support, hardware and incident handling.',
       },
       tecnologias: ['GNU/Linux', 'Windows Server', 'Docker', 'GitHub Actions', 'TCP/IP', 'mDNS', 'Bash', 'Hardware'],
-      repos: ['portapapeles-universal-p2p', 'GEOgis-SimpleWeb', 'rastreador-de-precios', 'BasicWebsocketsWeb', 'galeria-personal'],
+      repos: ['revisapc', 'portapapeles-universal-p2p', 'GEOgis-SimpleWeb', 'rastreador-de-precios', 'BasicWebsocketsWeb', 'galeria-personal'],
     },
     {
       id: 'ciber',
@@ -263,7 +263,7 @@ window.DATOS = {
         en: 'In training through the CESUR specialization, but already applied in what I build: Noise IK encrypted channels and QR pairing between devices, AES-256-GCM encryption with the key in the Android Keystore, biometric lock, secrets kept out of the repo (GitHub Secrets), permissions enforced server-side and local processing so personal data never leaves the device. I also put AI agents to the test: indirect prompt injection, measured against several defenses.',
       },
       tecnologias: ['Noise IK', 'ChaCha20-Poly1305', 'AES-256-GCM', 'Android Keystore', 'Biometría', 'GitHub Secrets', 'LLM / AI agent security', 'Prompt injection testing'],
-      repos: ['llm-agent-prompt-injection-lab', 'portapapeles-universal-p2p', 'boveda-garantias', 'boveda-burocratica', 'suite-ia-local', 'GEOgis-SimpleWeb'],
+      repos: ['llm-agent-prompt-injection-lab', 'revisapc', 'portapapeles-universal-p2p', 'boveda-garantias', 'boveda-burocratica', 'suite-ia-local', 'GEOgis-SimpleWeb'],
     },
   ],
 
@@ -303,6 +303,43 @@ window.DATOS = {
         ],
       },
       areas: ['ciber', 'ia'],
+    },
+    {
+      repo: 'revisapc',
+      nombre: 'revisapc',
+      titulo: { es: 'revisapc · Revisión de seguridad para Linux', en: 'revisapc · Linux desktop security check' },
+      problema: {
+        es: 'Revisando mi propio ordenador encontré contraseñas exportadas sin cifrar y claves SSH sin proteger. Nada avisa de esos descuidos: el PC funciona igual de bien. Las herramientas que hay están pensadas para servidores y para quien los administra.',
+        en: 'While checking my own computer I found passwords exported in plain text and unprotected SSH keys. Nothing warns you about slips like these: the PC works just as well. Existing tools are aimed at servers and the people who run them.',
+      },
+      solucion: {
+        es: 'Una herramienta de terminal que hace nueve comprobaciones en unos segundos y explica en español cómo arreglar lo que encuentra: contraseñas a la vista, claves olvidadas en Git, puertos abiertos, cortafuegos, disco cifrado… Solo mira, no cambia nada, y puede pasarse sola cada semana.',
+        en: 'A command-line tool that runs nine checks in a few seconds and explains, in Spanish, how to fix what it finds: exposed passwords, keys left behind in Git, open ports, firewall, disk encryption… It only looks, never changes anything, and can run by itself every week.',
+      },
+      decisiones: [
+        { es: 'Si no puede comprobar algo responde «no lo sé», nunca «bien»: en seguridad, un falso «todo correcto» es peor que no decir nada.', en: 'If it can’t check something it answers “I don’t know”, never “fine”: in security, a false all-clear is worse than saying nothing.' },
+        { es: 'Busca claves en todas las versiones de cada proyecto de Git, porque borrar el archivo no las quita del historial. Lo hace solo con órdenes que leen datos en bruto y sin red, y un test con un repositorio trampa comprueba que no ejecuta nada suyo.', en: 'It looks for keys in every version of each Git project, because deleting the file doesn’t remove them from history. It only uses commands that read raw data, with no network access, and a test with a booby-trapped repository checks that none of its code runs.' },
+        { es: 'Sabe si una clave SSH tiene contraseña leyendo la cabecera del archivo, sin probar ninguna.', en: 'It can tell whether an SSH key has a passphrase by reading the file header, without trying any.' },
+        { es: 'Los puertos conocidos los acepta la persona, no el programa: si los aprendiera solo, uno malicioso pasaría a ser normal el primer día que nadie mirase. El aviso semanal solo salta con problemas nuevos, para que no se acabe ignorando.', en: 'Known ports are accepted by the person, not by the program: if it learned them on its own, a malicious one would become normal the first day nobody was looking. The weekly alert only fires for new problems, so it doesn’t end up being ignored.' },
+        { es: 'Tests contra un PC simulado con repositorios y claves reales creados al momento, en CI con Python 3.11 a 3.14.', en: 'Tests run against a simulated PC with real repositories and keys created on the fly, in CI on Python 3.11 to 3.14.' },
+      ],
+      cifras: [
+        { valor: '9', etiqueta: { es: 'comprobaciones', en: 'checks' } },
+        { valor: '176', etiqueta: { es: 'tests automáticos', en: 'automated tests' } },
+        { valor: '0', etiqueta: { es: 'librerías externas', en: 'external libraries' } },
+      ],
+      stack: ['Python', 'Linux', 'systemd', 'Git', 'SSH', 'GitHub Actions'],
+      fragmento: {
+        tipo: 'flujo',
+        titulo: { es: 'Cómo funciona', en: 'How it works' },
+        pasos: [
+          { es: 'Nueve comprobaciones a la vez, sin permisos de administrador', en: 'Nine checks at once, with no admin rights' },
+          { es: 'Resultados ordenados de más a menos grave', en: 'Results sorted from most to least serious' },
+          { es: 'Dónde está el fallo y cómo arreglarlo, sin enseñar ningún secreto', en: 'Where the problem is and how to fix it, without showing any secret' },
+          { es: 'Aviso en el escritorio solo si aparece algo nuevo', en: 'A desktop alert only when something new shows up' },
+        ],
+      },
+      areas: ['ciber', 'sistemas'],
     },
     {
       repo: 'GEOgis-SimpleWeb',

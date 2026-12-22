@@ -1,8 +1,28 @@
 // Generado por actualizar-repos.sh — no editar a mano.
 window.REPOS = {
-  "generado": "2026-11-13",
+  "generado": "2026-12-23",
   "usuario": "EnderFairXD",
   "repos": [
+    {
+      "nombre": "revisapc",
+      "descripcion": "Busca descuidos de seguridad en tu PC con Linux y te dice cómo arreglarlos",
+      "url": "https://github.com/EnderFairXD/revisapc",
+      "web": null,
+      "lenguaje": "Python",
+      "lenguajes": [
+        "Python"
+      ],
+      "topics": [
+        "cli",
+        "hardening",
+        "linux",
+        "python",
+        "security",
+        "security-audit"
+      ],
+      "creado": "2026-12-22",
+      "actualizado": "2026-12-22"
+    },
     {
       "nombre": "suite-ia-local",
       "descripcion": "Suite de IA 100 % local: contratos, documentación de código, correo, reuniones y estudio con Ollama y Whisper",
