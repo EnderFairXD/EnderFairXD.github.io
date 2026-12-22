@@ -120,3 +120,8 @@ test('areasIniciales: en móvil empiezan todas cerradas; en ordenador, backend y
   assert.deepEqual([...UTIL.areasIniciales(true)], []);
   assert.deepEqual([...UTIL.areasIniciales(false)].sort(), ['backend', 'sistemas']);
 });
+
+test('rangoAnios no repite el año si todos los repos son del mismo', () => {
+  assert.equal(UTIL.rangoAnios(['2026-03-01', '2026-11-13']), '2026');
+  assert.equal(UTIL.rangoAnios(['2027-01-02', '2025-12-31', '2026-05-05']), '2025–2027');
+});

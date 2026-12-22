@@ -174,12 +174,11 @@
       const separador = i === proyectos.length - 1 ? '.' : '<span class="sep">,</span> ';
       return `<a href="${p.href}" data-repo="${p.repo}"${p.externo ? ` ${externo}` : ''}>${tr(p.nombre)}</a>${marco}${separador}`;
     });
-    const anios = REPOS.repos.map((r) => r.creado.slice(0, 4)).sort();
     return `
       <h2 class="proyectos__titulo" id="titulo-proyectos" ${revelar(0)}>${ui('proyectos')}</h2>
       <p class="nombres" ${revelar(1)}>${enlaces.join('')}</p>
       <div class="proyectos__pie">
-        <p>${ui('recuento', { total: REPOS.repos.length, desde: anios[0], hasta: anios[anios.length - 1] })}</p>
+        <p>${ui('recuento', { total: REPOS.repos.length, anios: UTIL.rangoAnios(REPOS.repos.map((r) => r.creado)) })}</p>
         <p id="estado-resaltado" aria-live="polite"></p>
       </div>`;
   }

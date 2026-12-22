@@ -52,7 +52,7 @@ window.DATOS = {
     resaltando: { es: 'Resaltando', en: 'Highlighting' },
     deProyectos: { es: 'de {total} proyectos', en: 'of {total} projects' },
     ningunaArea: { es: 'Enciende un área en Conocimientos para resaltar sus proyectos.', en: 'Switch on an area under Skills to highlight its projects.' },
-    recuento: { es: '{total} proyectos públicos, {desde}–{hasta}.', en: '{total} public projects, {desde}–{hasta}.' },
+    recuento: { es: '{total} proyectos públicos, {anios}.', en: '{total} public projects, {anios}.' },
     problema: { es: 'El problema', en: 'The problem' },
     solucion: { es: 'La solución', en: 'The solution' },
     decisiones: { es: 'Decisiones técnicas', en: 'Technical decisions' },

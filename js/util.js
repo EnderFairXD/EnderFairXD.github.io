@@ -85,8 +85,15 @@
     return new Set(esMovil ? [] : ['backend', 'sistemas']);
   }
 
+  // De una lista de fechas (AAAA-MM-DD) saca «2026», o «2025–2027» si hay varios años.
+  function rangoAnios(fechas) {
+    const anios = fechas.map((f) => f.slice(0, 4)).sort();
+    const [desde, hasta] = [anios[0], anios[anios.length - 1]];
+    return desde === hasta ? desde : `${desde}–${hasta}`;
+  }
+
   window.UTIL = {
     t, idiomaInicial, leerPreferencia, guardarPreferencia, unirProyectos,
-    resumenLenguajes, resumenTopics, seriePrecios, formatearPrecio, historicoValido, resaltado, areasIniciales,
+    resumenLenguajes, resumenTopics, seriePrecios, formatearPrecio, historicoValido, resaltado, areasIniciales, rangoAnios,
   };
 })();
